@@ -1,0 +1,21 @@
+# środowiska venv — każdy tworzy własne z requirements.txt
+.venv/
+venv/
+
+# pliki pośrednie Pythona i Jupytera
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# rozwiązania nie trafiają do repozytorium
+*-rozwiazania.ipynb
+
+# KLUCZ API: plik .env nigdy nie trafia do gita (wpisz tu .env, zanim go utworzysz!)
+.env
+
+# pliki tworzone przez programy z ćwiczeń
+02-asystent/rozmowy/
+03-wyjasnienia-w-quizie/projekt/dane/wyniki.csv
+03-wyjasnienia-w-quizie/start/dane/wyniki.csv
+
+.DS_Store
