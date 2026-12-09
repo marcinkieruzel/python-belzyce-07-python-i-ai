@@ -42,7 +42,7 @@ def main():
         r.popraw("Program się nie udał.", [opis])
         return r.koniec("")
     if not przebieg.zadania:
-        r.popraw("Program nic nie wysłał do API.", ["wywołaj client.responses.create(...), krok 3 w README"])
+        r.popraw("Program nic nie wysłał do API.", ["wywołaj klient.responses.create(...), krok 3 w README"])
         return r.koniec("")
     r.ok("Program wysłał zapytanie do API i skończył bez błędu.")
     pierwsze = przebieg.zadania[0]

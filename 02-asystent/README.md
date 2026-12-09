@@ -32,13 +32,13 @@ from openai import OpenAI
 
 load_dotenv()
 MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
-client = OpenAI()
+klient = OpenAI()
 
 while True:
     pytanie = input("Ty: ").strip()
     if pytanie.lower() == "koniec":
         break
-    odpowiedz = client.responses.create(model=MODEL, input=pytanie)
+    odpowiedz = klient.responses.create(model=MODEL, input=pytanie)
     print("Asystent:", odpowiedz.output_text)
 ```
 
@@ -63,7 +63,7 @@ Instrukcja roli mówi modelowi, kim jest i jak ma odpowiadać. Idzie w osobnym p
 ROLA = ("Jesteś pomocnikiem z Linuksa dla uczniów technikum, którzy dopiero zaczynają. "
         "Odpowiadasz po polsku, najwyżej czterema zdaniami, i zawsze podajesz przykład polecenia.")
 ...
-odpowiedz = client.responses.create(model=MODEL, instructions=ROLA, input=historia)
+odpowiedz = klient.responses.create(model=MODEL, instructions=ROLA, input=historia)
 ```
 
 Napisz własną rolę dla swojej dziedziny: kim jest asystent, dla kogo, w jakim języku i jak długo odpowiada, czego **nie** robi (np. „jeśli pytanie nie dotyczy Linuksa, uprzejmie odmów”).
@@ -81,13 +81,15 @@ Zrób z nich stałe `TEMPERATURE = 1.0` i `MAX_TOKENS = 300` oraz argumenty lini
 python3 asystent.py --temperature 0 --max-tokens 100
 ```
 
-Parametry przekaż do `client.responses.create(..., temperature=..., max_output_tokens=...)`. Gdy `odpowiedz.status == "incomplete"`, wypisz pod odpowiedzią `(odpowiedź ucięta przez limit tokenów)`.
+Parametry przekaż do `klient.responses.create(..., temperature=..., max_output_tokens=...)`. Gdy `odpowiedz.status == "incomplete"`, wypisz pod odpowiedzią `(odpowiedź ucięta przez limit tokenów)`.
 
-Część modeli (modeli „rozumujących”) w ogóle nie przyjmuje `temperature` i odpowiada błędem 400 `Unsupported parameter`. Jeśli zobaczysz taki błąd, program ma sam powtórzyć zapytanie bez tego parametru i napisać o tym jedną linijkę (podpowiedź: `except BadRequestError`).
+Dokumentacja każe pomijać `temperature` w części modeli rozumujących (np. GPT-6.2 Astra i Sol), a dla domyślnego `gpt-6-luna` nie mówi, czy ją przyjmuje. Jeśli model odrzuci ten parametr błędem 400, program ma sam powtórzyć zapytanie bez tego parametru i napisać o tym jedną linijkę (podpowiedź: `except BadRequestError`).
 
 ### Eksperyment: wypełnij tabelkę
 
 Zadaj to samo pytanie („Wyjaśnij, co robi polecenie `ls -l`”) przy każdym zestawie parametrów i zapisz obserwacje. Zadaj je **po dwa razy** — czy odpowiedzi są takie same?
+
+Na prawdziwym API rób to na modelu bez rozumowania, który przyjmuje `temperature`, tak jak na slajdach z eksperymentem: dopisz do `.env` linię `OPENAI_MODEL=gpt-4.1-mini` (prowadzący powie, czy ten model jest dostępny), a po eksperymencie ją usuń.
 
 | Nr | temperature | max-tokens | Obserwacje: długość, styl, czy dwie odpowiedzi są takie same? |
 | --- | --- | --- | --- |

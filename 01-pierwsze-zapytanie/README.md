@@ -53,8 +53,8 @@ from openai import OpenAI
 load_dotenv()                      # wczytuje klucz z pliku .env do zmiennych środowiska
 MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
 
-client = OpenAI()                  # sam bierze OPENAI_API_KEY (i OPENAI_BASE_URL, jeśli jest)
-odpowiedz = client.responses.create(model=MODEL, input="Wyjaśnij w dwóch zdaniach, czym jest API.")
+klient = OpenAI()                  # sam bierze OPENAI_API_KEY (i OPENAI_BASE_URL, jeśli jest)
+odpowiedz = klient.responses.create(model=MODEL, input="Wyjaśnij w dwóch zdaniach, czym jest API.")
 print(odpowiedz.output_text)
 ```
 
@@ -63,7 +63,7 @@ Co tu się dzieje:
 - `load_dotenv()` czyta plik `.env` i wpisuje jego linie do zmiennych środowiska. Klucza nie ma więc w kodzie.
 - `OpenAI()` bez argumentów szuka zmiennej `OPENAI_API_KEY`. Adres serwera bierze ze zmiennej `OPENAI_BASE_URL` (to dzięki niej atrapa działa bez zmian w kodzie).
 - `MODEL` to nazwa modelu w jednym miejscu. Prowadzący może podać inny model w `.env` (`OPENAI_MODEL=...`), bez zmieniania kodu.
-- `client.responses.create(...)` wysyła zapytanie (`input`) i czeka na odpowiedź. Zwraca obiekt, w którym jest dużo więcej niż tekst (identyfikator, zużycie tokenów, status).
+- `klient.responses.create(...)` wysyła zapytanie (`input`) i czeka na odpowiedź. Zwraca obiekt, w którym jest dużo więcej niż tekst (identyfikator, zużycie tokenów, status).
 - `odpowiedz.output_text` to sam tekst odpowiedzi. Wypisujesz tekst, a nie cały obiekt.
 
 ## Krok 4. Uruchom

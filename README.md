@@ -37,7 +37,7 @@ Po otwarciu nowego terminala wystarczy `source .venv/bin/activate` (w katalogu r
 
 | Nr | Ćwiczenie | Co ćwiczysz | Czas | Dzień |
 | --- | --- | --- | --- | --- |
-| 01 | [Pierwsze zapytanie](01-pierwsze-zapytanie/) — klucz API i 10 linii kodu | plik `.env`, `.gitignore`, `load_dotenv`, `client.responses.create`, `output_text` | ok. 35 min | 1 (3.12) |
+| 01 | [Pierwsze zapytanie](01-pierwsze-zapytanie/) — klucz API i 10 linii kodu | plik `.env`, `.gitignore`, `load_dotenv`, `klient.responses.create`, `output_text` | ok. 35 min | 1 (3.12) |
 | 02 | [Asystent](02-asystent/) — rozmowa z modelem krok po kroku | pętla, historia rozmowy, rola, `temperature` i `max_output_tokens`, obsługa błędów, zapis do pliku, etyka | ok. 90 min | 2 (7.12) |
 | 03 | [Wyjaśnienia w quizie](03-wyjasnienia-w-quizie/) — projekt końcowy, element opcjonalny | importy wewnątrz funkcji, własny wyjątek `BladAI`, testy z podmienionym klientem | ok. 45 min | 2 (7.12) |
 
