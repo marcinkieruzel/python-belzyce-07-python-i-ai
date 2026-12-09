@@ -23,7 +23,7 @@ projekt/
 │   └── test_ai.py     NOWY (dla chętnych): testy z podmienionym klientem
 ├── requirements.txt   NOWY: openai, python-dotenv
 ├── .env.example       NOWY: wzór pliku z kluczem
-└── .gitignore         NOWY: .env, .venv/, dane/wyniki.csv
+└── .gitignore         NOWY: .env, .venv/, __pycache__/
 ```
 
 Przykład gry z włączonym AI (na atrapie wyjaśnienie jest „sztuczne”, na prawdziwym modelu to zwykły, krótki tekst):
@@ -92,7 +92,7 @@ W katalogu `projekt/` utwórz:
 
 - `requirements.txt` z dwiema liniami: `openai` i `python-dotenv`,
 - `.env.example` — skopiuj z katalogu głównego repozytorium (`cp ../../.env.example .`),
-- `.gitignore` z liniami `.env`, `.venv/`, `__pycache__/` i `dane/wyniki.csv`.
+- `.gitignore` z liniami `.env`, `.venv/` i `__pycache__/` (bez `dane/wyniki.csv`: raport z modułu 6 czyta ten plik z repozytorium zespołu).
 
 Klucz do `.env` w katalogu `projekt/` albo w katalogu głównym repozytorium (`load_dotenv()` szuka pliku w górę po drzewie katalogów).
 
